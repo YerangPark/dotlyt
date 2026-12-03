@@ -6,7 +6,9 @@
 
 종이 불렛저널의 손맛을 그대로 옮긴 도트지 웹 다이어리
 
-<img src="docs/screenshots/spread.png" alt="Dotlyt 펼침면: 왼쪽은 12월 달력과 목표, 오른쪽은 오늘의 할 일" width="900" />
+<sub>가장 작은 Pocket(A6) 노트로 쓴 한 주</sub>
+
+<img src="docs/screenshots/spread.png" alt="Dotlyt 펼침면 (A6 포켓 노트): 11월 달력, 주간 할 일과 일기, 루틴·책 기록" width="900" />
 
 </div>
 
