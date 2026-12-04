@@ -1,0 +1,14 @@
+{
+  "name": "Dotlyt",
+  "short_name": "Dotlyt",
+  "description": "점 위에 하루를 적는 노트",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fdfbf9",
+  "theme_color": "#fdfbf9",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
