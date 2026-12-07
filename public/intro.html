@@ -22,7 +22,6 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap" />
     <style>
       :root {
         --ink: #2b2a28;
@@ -52,7 +51,8 @@
       a { color: inherit; }
       img { display: block; max-width: 100%; height: auto; }
       .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-      .hand { font-family: 'Nanum Pen Script', cursive; font-weight: 400; }
+      .hand { font-size: 13px; font-weight: 600; letter-spacing: 0.02em; color: var(--muted); }
+      .eyebrow.hand::before { content: '•'; margin-right: 8px; color: var(--ink); }
 
       /* 머리 */
       header.top { position: sticky; top: 0; z-index: 10; background: rgba(251, 248, 241, 0.86); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid transparent; transition: border-color 0.2s; }
@@ -73,7 +73,7 @@
 
       /* 첫 화면 */
       .hero { text-align: center; padding: 72px 0 40px; }
-      .hero .kicker { font-size: 26px; color: var(--muted); margin: 0 0 4px; transform: rotate(-2deg); display: inline-block; }
+      .hero .kicker { margin: 0 0 14px; display: inline-block; padding: 4px 12px; border: 1px solid #d6d0c6; border-radius: 999px; background: #fff; }
       .hero h1 { margin: 0; font-size: clamp(34px, 6vw, 58px); line-height: 1.2; letter-spacing: -0.035em; font-weight: 800; }
       .hero h1 .mark { background: linear-gradient(transparent 58%, var(--yellow) 58%, var(--yellow) 92%, transparent 92%); padding: 0 4px; }
       .hero p.sub { margin: 18px auto 30px; max-width: 520px; color: var(--muted); font-size: 17px; }
@@ -83,9 +83,9 @@
       .shot { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 10px; box-shadow: 0 30px 60px -30px rgba(43, 42, 40, 0.35), 0 8px 20px -12px rgba(43, 42, 40, 0.18); }
       .shot img { border-radius: 10px; width: 100%; }
       .hero-shot { margin: 48px auto 0; max-width: 1000px; position: relative; }
-      .hero-shot .tag { position: absolute; font-size: 24px; color: var(--muted); white-space: nowrap; }
-      .hero-shot .tag.l { left: -6px; top: -38px; transform: rotate(-4deg); }
-      .hero-shot .tag.r { right: 4px; bottom: -40px; transform: rotate(3deg); }
+      .hero-shot .tag { position: absolute; white-space: nowrap; }
+      .hero-shot .tag.l { left: 6px; top: -30px; }
+      .hero-shot .tag.r { right: 6px; bottom: -30px; }
       @media (max-width: 640px) { .hero-shot .tag { display: none; } .shot { padding: 6px; border-radius: 12px; } .shot img { border-radius: 7px; } }
 
       /* 기호 띠 */
@@ -99,7 +99,7 @@
       .feature.flip .row { grid-template-columns: 7fr 5fr; }
       .feature.flip .text { order: 2; }
       @media (max-width: 860px) { .feature .row, .feature.flip .row { grid-template-columns: 1fr; gap: 28px; } .feature.flip .text { order: 0; } }
-      .eyebrow { font-size: 24px; color: var(--muted); margin: 0; }
+      .eyebrow { margin: 0 0 6px; }
       .feature h2 { margin: 2px 0 14px; font-size: clamp(26px, 3.4vw, 34px); line-height: 1.3; letter-spacing: -0.03em; }
       .feature p { margin: 0 0 14px; color: #514d47; font-size: 16px; }
       .feature ul { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; }
@@ -132,7 +132,8 @@
       .closing { margin: 120px 0 0; padding: 72px 24px; text-align: center; background: var(--cover); color: #f3efe6; border-radius: 28px; position: relative; overflow: hidden; }
       .closing::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1.2px); background-size: 22px 22px; pointer-events: none; }
       .closing > * { position: relative; }
-      .closing .eyebrow { color: #c9c2b4; font-size: 26px; }
+      .closing .eyebrow { color: #c9c2b4; }
+      .closing .eyebrow.hand::before { color: #f3efe6; }
       .closing h2 { margin: 4px 0 26px; font-size: clamp(26px, 4vw, 38px); letter-spacing: -0.03em; line-height: 1.3; }
       .closing .btn { background: #f3efe6; color: var(--ink); }
       .closing small { display: block; margin-top: 14px; color: #c9c2b4; font-size: 13px; }
@@ -174,9 +175,9 @@
         <p class="note">PC · 휴대폰 · 태블릿 · 애플펜슬</p>
 
         <div class="hero-shot rise">
-          <span class="tag l hand">가장 작은 A6 노트로 쓴 한 주 ↘</span>
+          <span class="tag l hand">가장 작은 A6 노트로 쓴 한 주</span>
           <div class="shot"><img src="/intro/spread.webp" width="1600" height="1025" alt="Dotlyt 펼침면: 11월 달력, 주간 할 일과 일기, 루틴·책 기록" /></div>
-          <span class="tag r hand">↖ 전부 점 위에 썼어요</span>
+          <span class="tag r hand">전부 점 위에 썼어요</span>
         </div>
 
         <div class="key rise" aria-label="불렛저널 기호">
@@ -212,8 +213,8 @@
             <p>빈 칸을 누르면 바로 글자가, 점에서 끌면 볼펜으로 그은 듯한 선이 생겨요.</p>
             <ul>
               <li><span><b>기호 창</b>에서 할 일·일정·메모, 아이콘 44개, <b>한 달 달력</b>까지</span></li>
-              <li><span><span class="hl y">형광펜</span>으로 칸을 칠해 <span class="hl g">해빗 트래커</span> 완성</span></li>
-              <li><span><b>1</b>이나 <b>M</b>에서 Shift+끌기로 1, 2, 3… M T W…</span></li>
+              <li><span><span class="hl y">형광펜</span>으로 줄을 긋거나, 한 칸을 눌러 콕 <b>점</b>을 찍어요. <span class="hl g">해빗 트래커</span>에 딱</span></li>
+              <li><span>숫자나 <b>M</b>(Monday) 같은 요일 글자에서 Shift를 누르고 끌면 1, 2, 3… / M T W T F S S…</span></li>
             </ul>
           </div>
           <div class="shot"><img src="/intro/symbols.webp" width="1600" height="1077" loading="lazy" alt="빈 칸을 한 번 더 누르면 뜨는 기호 창: 할 일, 일정, 메모, 아이콘, 달력" /></div>
