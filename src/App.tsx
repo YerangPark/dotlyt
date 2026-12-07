@@ -69,9 +69,9 @@ export default function App() {
             )}
           </p>
         )}
-        <a className="setup-privacy" href="/privacy">
-          개인정보처리방침
-        </a>
+        <p className="setup-privacy">
+          <a href="/intro">Dotlyt 소개</a> · <a href="/privacy">개인정보처리방침</a>
+        </p>
         {accountOpen && <AccountDialog onClose={() => setAccountOpen(false)} />}
       </div>
     )

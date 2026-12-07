@@ -4202,6 +4202,9 @@ h3 {
   font-size: 12px;
   text-decoration: none;
 }
+.band-link + .band-link {
+  margin-left: 14px;
+}
 .band-link:hover {
   opacity: 1;
   text-decoration: underline;
@@ -4217,6 +4220,9 @@ h3 {
 .setup-privacy {
   color: var(--muted);
   text-underline-offset: 3px;
+}
+.setup-privacy a {
+  color: inherit;
 }
 .setup-privacy {
   display: block;

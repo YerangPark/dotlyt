@@ -1,3 +1,6 @@
 {
-  "rewrites": [{ "source": "/privacy", "destination": "/privacy.html" }]
+  "rewrites": [
+    { "source": "/privacy", "destination": "/privacy.html" },
+    { "source": "/intro", "destination": "/intro.html" }
+  ]
 }

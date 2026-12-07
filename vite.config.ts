@@ -15,8 +15,8 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg,png,webmanifest}'],
         globIgnores: ['**/fonts/**', 'docs/**'],
         navigateFallback: '/index.html',
-        // 개인정보처리방침·서치콘솔 인증 파일은 앱으로 바꿔치지 않는다
-        navigateFallbackDenylist: [/^\/privacy/, /^\/google[0-9a-f]+\.html$/],
+        // 소개·개인정보처리방침·서치콘솔 인증 파일은 앱으로 바꿔치지 않는다
+        navigateFallbackDenylist: [/^\/intro/, /^\/privacy/, /^\/google[0-9a-f]+\.html$/],
         runtimeCaching: [
           {
             // 직접 넣은 글씨체 파일

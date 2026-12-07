@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dotlyt · 점 위에 하루를 적는 노트</title>
+    <meta name="description" content="종이 불렛저널의 손맛 그대로, 도트지 웹 다이어리. 설치 없이 바로, PC·휴대폰·태블릿에서." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#fbf8f1" />
+    <link rel="canonical" href="https://dotlyt.vercel.app/intro" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Dotlyt" />
+    <meta property="og:title" content="Dotlyt · 점 위에 하루를 적는 노트" />
+    <meta property="og:description" content="종이 불렛저널의 손맛 그대로, 도트지 웹 다이어리" />
+    <meta property="og:url" content="https://dotlyt.vercel.app/intro" />
+    <meta property="og:image" content="https://dotlyt.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap" />
+    <style>
+      :root {
+        --ink: #2b2a28;
+        --muted: #7a746b;
+        --line: #ece8e3;
+        --paper: #fbf8f1;
+        --dot: #d8d1c4;
+        --cover: #2f3b33;
+        --pink: #f4b6c2;
+        --yellow: #ffe48a;
+        --green: #b9ddb0;
+        --blue: #b5cde0;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--paper);
+        background-image: radial-gradient(var(--dot) 1px, transparent 1.2px);
+        background-size: 22px 22px;
+        color: var(--ink);
+        font-family: Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+        line-height: 1.7;
+        -webkit-font-smoothing: antialiased;
+        word-break: keep-all;
+      }
+      a { color: inherit; }
+      img { display: block; max-width: 100%; height: auto; }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+      .hand { font-family: 'Nanum Pen Script', cursive; font-weight: 400; }
+
+      /* 머리 */
+      header.top { position: sticky; top: 0; z-index: 10; background: rgba(251, 248, 241, 0.86); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid transparent; transition: border-color 0.2s; }
+      header.top.scrolled { border-bottom-color: var(--line); }
+      header.top .wrap { display: flex; align-items: center; height: 60px; gap: 16px; }
+      .brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 16px; text-decoration: none; }
+      .brand img { width: 24px; height: 24px; }
+      header.top nav { margin-left: auto; display: flex; align-items: center; gap: 20px; font-size: 14px; }
+      header.top nav a.plain { text-decoration: none; color: var(--muted); }
+      header.top nav a.plain:hover { color: var(--ink); }
+      @media (max-width: 640px) { header.top nav a.plain { display: none; } }
+
+      .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 44px; padding: 0 22px; border-radius: 999px; background: var(--ink); color: #fff; text-decoration: none; font-weight: 600; font-size: 15px; transition: transform 0.15s, box-shadow 0.15s; box-shadow: 0 2px 0 rgba(0, 0, 0, 0.12); }
+      .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(43, 42, 40, 0.18); }
+      .btn.small { height: 36px; padding: 0 16px; font-size: 14px; }
+      .btn.ghost { background: transparent; color: var(--ink); border: 1px solid #d6d0c6; box-shadow: none; }
+      .btn.ghost:hover { background: #fff; }
+
+      /* 첫 화면 */
+      .hero { text-align: center; padding: 72px 0 40px; }
+      .hero .kicker { font-size: 26px; color: var(--muted); margin: 0 0 4px; transform: rotate(-2deg); display: inline-block; }
+      .hero h1 { margin: 0; font-size: clamp(34px, 6vw, 58px); line-height: 1.2; letter-spacing: -0.035em; font-weight: 800; }
+      .hero h1 .mark { background: linear-gradient(transparent 58%, var(--yellow) 58%, var(--yellow) 92%, transparent 92%); padding: 0 4px; }
+      .hero p.sub { margin: 18px auto 30px; max-width: 520px; color: var(--muted); font-size: 17px; }
+      .hero .ctas { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+      .hero .note { margin-top: 14px; font-size: 13px; color: var(--muted); }
+
+      .shot { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 10px; box-shadow: 0 30px 60px -30px rgba(43, 42, 40, 0.35), 0 8px 20px -12px rgba(43, 42, 40, 0.18); }
+      .shot img { border-radius: 10px; width: 100%; }
+      .hero-shot { margin: 48px auto 0; max-width: 1000px; position: relative; }
+      .hero-shot .tag { position: absolute; font-size: 24px; color: var(--muted); white-space: nowrap; }
+      .hero-shot .tag.l { left: -6px; top: -38px; transform: rotate(-4deg); }
+      .hero-shot .tag.r { right: 4px; bottom: -40px; transform: rotate(3deg); }
+      @media (max-width: 640px) { .hero-shot .tag { display: none; } .shot { padding: 6px; border-radius: 12px; } .shot img { border-radius: 7px; } }
+
+      /* 기호 띠 */
+      .key { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 28px; margin: 88px auto 0; padding: 18px 24px; max-width: 760px; border-top: 1px dashed #d6d0c6; border-bottom: 1px dashed #d6d0c6; font-size: 15px; }
+      .key span { display: inline-flex; align-items: center; gap: 8px; }
+      .key b { display: inline-grid; place-items: center; width: 18px; font-size: 18px; font-weight: 700; }
+
+      /* 기능 */
+      section.feature { padding: 96px 0 0; }
+      .feature .row { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: center; }
+      .feature.flip .row { grid-template-columns: 7fr 5fr; }
+      .feature.flip .text { order: 2; }
+      @media (max-width: 860px) { .feature .row, .feature.flip .row { grid-template-columns: 1fr; gap: 28px; } .feature.flip .text { order: 0; } }
+      .eyebrow { font-size: 24px; color: var(--muted); margin: 0; }
+      .feature h2 { margin: 2px 0 14px; font-size: clamp(26px, 3.4vw, 34px); line-height: 1.3; letter-spacing: -0.03em; }
+      .feature p { margin: 0 0 14px; color: #514d47; font-size: 16px; }
+      .feature ul { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; }
+      .feature li { display: grid; grid-template-columns: 22px 1fr; gap: 6px; font-size: 15px; color: #514d47; }
+      .feature li::before { content: '•'; font-weight: 800; color: var(--ink); text-align: center; }
+      .feature li b { color: var(--ink); }
+      .hl { padding: 0 3px; border-radius: 2px; }
+      .hl.y { background: var(--yellow); }
+      .hl.p { background: var(--pink); }
+      .hl.g { background: var(--green); }
+      .hl.b { background: var(--blue); }
+
+      /* 휴대폰 */
+      .devices { display: grid; grid-template-columns: 1fr 280px; gap: 56px; align-items: center; }
+      .phone { background: #1f1e1c; border-radius: 40px; padding: 10px; box-shadow: 0 30px 60px -28px rgba(43, 42, 40, 0.5); max-width: 280px; margin: 0 auto; }
+      .phone img { border-radius: 31px; }
+      @media (max-width: 860px) { .devices { grid-template-columns: 1fr; } .devices .phone { max-width: 240px; } }
+
+      /* 저장 방식 */
+      .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 28px; }
+      @media (max-width: 720px) { .cards { grid-template-columns: 1fr; } }
+      .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 24px 24px 22px; }
+      .card h3 { margin: 0 0 6px; font-size: 18px; display: flex; align-items: center; gap: 8px; }
+      .card p { margin: 0; color: #514d47; font-size: 15px; }
+      .card .pill { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: #f1ede6; color: var(--muted); }
+      .center { text-align: center; }
+      .center h2 { margin-left: auto; margin-right: auto; }
+
+      /* 마지막 */
+      .closing { margin: 120px 0 0; padding: 72px 24px; text-align: center; background: var(--cover); color: #f3efe6; border-radius: 28px; position: relative; overflow: hidden; }
+      .closing::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1.2px); background-size: 22px 22px; pointer-events: none; }
+      .closing > * { position: relative; }
+      .closing .eyebrow { color: #c9c2b4; font-size: 26px; }
+      .closing h2 { margin: 4px 0 26px; font-size: clamp(26px, 4vw, 38px); letter-spacing: -0.03em; line-height: 1.3; }
+      .closing .btn { background: #f3efe6; color: var(--ink); }
+      .closing small { display: block; margin-top: 14px; color: #c9c2b4; font-size: 13px; }
+
+      footer.bottom { padding: 40px 0 48px; color: var(--muted); font-size: 13px; }
+      footer.bottom .wrap { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
+      footer.bottom a { text-decoration: none; }
+      footer.bottom a:hover { color: var(--ink); }
+      footer.bottom .sp { margin-left: auto; }
+
+      /* 스크롤하면 살짝 떠오르기 */
+      .rise { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s ease; }
+      .rise.in { opacity: 1; transform: none; }
+      @media (prefers-reduced-motion: reduce) { .rise { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+    </style>
+  </head>
+  <body>
+    <header class="top" id="top">
+      <div class="wrap">
+        <a class="brand" href="/intro"><img src="/icons/dotlyt-icon.svg" alt="" />Dotlyt</a>
+        <nav>
+          <a class="plain" href="#features">기능</a>
+          <a class="plain" href="#devices">기기</a>
+          <a class="plain" href="#save">저장</a>
+          <a class="btn small" href="/">노트 열기</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero wrap">
+        <p class="kicker hand">오늘도 한 칸씩</p>
+        <h1>점 위에 하루를 적는<br /><span class="mark">도트지 노트</span></h1>
+        <p class="sub">종이 불렛저널의 손맛을 그대로 옮겼어요. 설치도 가입도 없이, 브라우저에서 바로 펼쳐 쓰세요.</p>
+        <div class="ctas">
+          <a class="btn" href="/">무료로 노트 만들기 →</a>
+          <a class="btn ghost" href="#features">둘러보기</a>
+        </div>
+        <p class="note">PC · 휴대폰 · 태블릿 · 애플펜슬</p>
+
+        <div class="hero-shot rise">
+          <span class="tag l hand">가장 작은 A6 노트로 쓴 한 주 ↘</span>
+          <div class="shot"><img src="/intro/spread.webp" width="1600" height="1025" alt="Dotlyt 펼침면: 11월 달력, 주간 할 일과 일기, 루틴·책 기록" /></div>
+          <span class="tag r hand">↖ 전부 점 위에 썼어요</span>
+        </div>
+
+        <div class="key rise" aria-label="불렛저널 기호">
+          <span><b>•</b> 할 일</span>
+          <span><b>✕</b> 다 했어요</span>
+          <span><b>›</b> 미뤘어요</span>
+          <span><b>○</b> 일정</span>
+          <span><b>–</b> 메모</span>
+        </div>
+      </section>
+
+      <section class="feature wrap" id="features">
+        <div class="row rise">
+          <div class="text">
+            <p class="eyebrow hand">진짜 노트처럼</p>
+            <h2>표지를 열고, 책장을 넘기고</h2>
+            <p>입체 표지를 열면 속지가 펼쳐지고, 페이지를 넘기면 종이가 넘어가요.</p>
+            <ul>
+              <li><span>남은 페이지만큼 두꺼워지는 <b>종이 단면</b>과 쪽번호</span></li>
+              <li><span>옆으로 붙여 바로 찾아가는 <b>인덱스 스티커</b></span></li>
+              <li><span>A6 · B6+ · A5 · B5 네 가지 크기와 <b>표지 색</b></span></li>
+            </ul>
+          </div>
+          <div class="shot"><img src="/intro/cover.webp" width="1600" height="1025" loading="lazy" alt="노트 표지 화면" /></div>
+        </div>
+      </section>
+
+      <section class="feature flip wrap">
+        <div class="row rise">
+          <div class="text">
+            <p class="eyebrow hand">점 위에 쓰고 그리기</p>
+            <h2>누르면 쓰고, 끌면 그어요</h2>
+            <p>빈 칸을 누르면 바로 글자가, 점에서 끌면 볼펜으로 그은 듯한 선이 생겨요.</p>
+            <ul>
+              <li><span><b>기호 창</b>에서 할 일·일정·메모, 아이콘 44개, <b>한 달 달력</b>까지</span></li>
+              <li><span><span class="hl y">형광펜</span>으로 칸을 칠해 <span class="hl g">해빗 트래커</span> 완성</span></li>
+              <li><span><b>1</b>이나 <b>M</b>에서 Shift+끌기로 1, 2, 3… M T W…</span></li>
+            </ul>
+          </div>
+          <div class="shot"><img src="/intro/symbols.webp" width="1600" height="1077" loading="lazy" alt="빈 칸을 한 번 더 누르면 뜨는 기호 창: 할 일, 일정, 메모, 아이콘, 달력" /></div>
+        </div>
+      </section>
+
+      <section class="feature wrap">
+        <div class="row rise">
+          <div class="text">
+            <p class="eyebrow hand">손글씨 글씨체</p>
+            <h2>글자마다 다른 손글씨로</h2>
+            <p>나눔펜, 교보 손글씨, 온글잎, 그리운 글씨체 같은 손글씨부터 고딕·명조, 영문 데코 글씨체까지.</p>
+            <ul>
+              <li><span>크기, 굵게, 가로·세로 정렬</span></li>
+              <li><span>글자마다 <span class="hl p">글자 색</span>을 따로</span></li>
+            </ul>
+          </div>
+          <div class="shot"><img src="/intro/fonts.webp" width="1600" height="1025" loading="lazy" alt="글자 스타일 창: 손글씨 글씨체 목록, 크기와 정렬" /></div>
+        </div>
+      </section>
+
+      <section class="feature wrap">
+        <div class="center rise">
+          <p class="eyebrow hand">모아 보고, 찾고, 다시 쓰기</p>
+          <h2>노트 한 권을 한눈에</h2>
+          <p>모든 페이지를 펼쳐 보고, 끌어서 순서를 바꾸고, 노트 전체에서 글자를 찾아요.<br />자주 쓰는 페이지 모양은 <b>템플릿</b>으로 저장해 두고 꺼내 써요.</p>
+        </div>
+        <div class="shot rise" style="margin-top: 32px"><img src="/intro/overview.webp" width="1600" height="700" loading="lazy" alt="모든 페이지 모아보기" /></div>
+      </section>
+
+      <section class="feature wrap" id="devices">
+        <div class="devices rise">
+          <div class="text">
+            <p class="eyebrow hand">어디서나</p>
+            <h2>PC에선 펼침면, 휴대폰에선 한 장씩</h2>
+            <ul>
+              <li><span>두 손가락으로 벌려 확대하고 화면을 옮겨요</span></li>
+              <li><span>휴대폰을 가로로 눕히면 양쪽 펼침면</span></li>
+              <li><span><b>애플펜슬</b>로 쓰고, 펜을 띄우면 점 미리보기가 따라와요</span></li>
+              <li><span>홈 화면에 추가하면 앱처럼, <b>인터넷이 없어도</b> 열려요</span></li>
+            </ul>
+          </div>
+          <div class="phone"><img src="/intro/mobile.webp" width="647" height="1400" loading="lazy" alt="휴대폰 화면: 한 장씩 보이는 노트" /></div>
+        </div>
+      </section>
+
+      <section class="feature wrap" id="save">
+        <div class="center rise">
+          <p class="eyebrow hand">내 노트는 내 것</p>
+          <h2>가입 없이 바로, 원하면 계정에</h2>
+        </div>
+        <div class="cards rise">
+          <div class="card">
+            <h3>로그인 없이 <span class="pill">바로 시작</span></h3>
+            <p>노트가 지금 쓰는 브라우저 안에만 저장돼요. 어디에도 보내지 않아요. 다만 브라우저 저장 공간이 작아서 많이 쓰기는 어렵고, 다른 기기에서는 이어지지 않아요.</p>
+          </div>
+          <div class="card">
+            <h3>구글로 로그인 <span class="pill">여러 기기</span></h3>
+            <p>노트가 계정에 저장돼서 PC·휴대폰·태블릿 어디서나 같은 노트를 이어 써요. 노트는 본인만 볼 수 있어요.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="wrap">
+        <section class="closing rise">
+          <p class="eyebrow hand">새 노트, 첫 장</p>
+          <h2>오늘 하루를 점 위에 적어 볼까요?</h2>
+          <a class="btn" href="/">무료로 노트 만들기 →</a>
+          <small>설치·가입 없이 바로 시작해요</small>
+        </section>
+      </div>
+    </main>
+
+    <footer class="bottom">
+      <div class="wrap">
+        <a class="brand" href="/intro"><img src="/icons/dotlyt-icon.svg" alt="" />Dotlyt</a>
+        <span>점 위에 하루를 적는 노트</span>
+        <span class="sp"></span>
+        <a href="/">노트 열기</a>
+        <a href="/privacy">개인정보처리방침</a>
+      </div>
+    </footer>
+
+    <script>
+      ;(function () {
+        var top = document.getElementById('top')
+        var onScroll = function () { top.classList.toggle('scrolled', window.scrollY > 8) }
+        window.addEventListener('scroll', onScroll, { passive: true })
+        onScroll()
+        var els = document.querySelectorAll('.rise')
+        if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in') }); return }
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } })
+        }, { rootMargin: '0px 0px -8% 0px' })
+        els.forEach(function (e) { io.observe(e) })
+      })()
+    </script>
+  </body>
+</html>
