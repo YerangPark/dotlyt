@@ -4306,3 +4306,32 @@ h3 {
 .edit-style-bar .edit-bold.on {
   background: var(--hover);
 }
+/* 잠깐 떴다 사라지는 안내 */
+.notice {
+  position: fixed;
+  left: 50%;
+  bottom: calc(28px + env(safe-area-inset-bottom));
+  z-index: 300;
+  max-width: min(440px, calc(100vw - 32px));
+  padding: 11px 18px;
+  border-radius: 14px;
+  background: rgba(43, 42, 40, 0.94);
+  color: #fff;
+  font-size: 13.5px;
+  line-height: 1.5;
+  text-align: center;
+  word-break: keep-all;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+  transform: translateX(-50%);
+  animation: notice-in 0.22s ease-out;
+  cursor: pointer;
+}
+@keyframes notice-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+}
+.account-state.toolarge {
+  color: #b3452f;
+}

@@ -2,7 +2,10 @@ import { useState } from 'react'
 import { ModalClose } from './ModalClose'
 import { signInWithEmail, signInWithGoogle, signOut, useSync } from '../sync'
 
-const STATE_LABEL = { off: '', syncing: '맞추는 중…', synced: '모든 기기와 맞춰졌어요', offline: '인터넷이 끊겼어요. 다시 연결되면 맞출게요', error: '맞추지 못했어요. 잠시 뒤 다시 할게요' }
+const STATE_LABEL = {
+  off: '', syncing: '맞추는 중…', synced: '모든 기기와 맞춰졌어요', offline: '인터넷이 끊겼어요. 다시 연결되면 맞출게요', error: '맞추지 못했어요. 잠시 뒤 다시 할게요',
+  toolarge: '노트가 계정 저장 한도(3MB)를 넘어서 맞추지 못했어요. 이 브라우저에는 그대로 있어요. 안 쓰는 페이지를 지우면 다시 맞춰요.',
+}
 
 /** 로그인·계정 창. 로그인은 선택: 안 해도 이 브라우저에서는 그대로 쓸 수 있다 */
 export function AccountDialog({ onClose }: { onClose: () => void }) {

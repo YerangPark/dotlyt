@@ -15,9 +15,11 @@ const key = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined
 export const supabase = url && key ? createClient(url, key) : null
 
 const META_KEY = 'dotlyt:sync'
+/** 계정에 저장할 수 있는 노트 크기 (서버 DB에도 같은 한도: supabase/schema.sql) */
+export const MAX_BYTES = 3 * 1024 * 1024
 const BACKUP_KEY = 'dotlyt:v1:backup'
 
-type SyncState = 'off' | 'syncing' | 'synced' | 'offline' | 'error'
+type SyncState = 'off' | 'syncing' | 'synced' | 'offline' | 'error' | 'toolarge'
 export const useSync = create<{ enabled: boolean; email: string | null; state: SyncState }>(() => ({
   enabled: !!supabase,
   email: null,
@@ -65,14 +67,22 @@ async function push() {
   if (!notebook) return set({ state: 'synced' })
   const m = meta()
   const at = m.editedAt || Date.now()
+  const data = { notebook, pages, v: DATA_VERSION }
+  // 너무 크면 올리지 않는다 (이 브라우저에는 그대로 저장돼 있다)
+  if (new Blob([JSON.stringify(data)]).size > MAX_BYTES) return tooLarge()
   set({ state: 'syncing' })
-  const { error } = await supabase
-    .from('notebooks')
-    .upsert({ user_id: session.user.id, data: { notebook, pages, v: DATA_VERSION }, updated_at: new Date(at).toISOString() })
-  if (error) return set({ state: navigator.onLine ? 'error' : 'offline' })
+  const { error } = await supabase.from('notebooks').upsert({ user_id: session.user.id, data, updated_at: new Date(at).toISOString() })
+  // 23514: 서버의 크기 한도(check)에 걸림
+  if (error) return error.code === '23514' ? tooLarge() : set({ state: navigator.onLine ? 'error' : 'offline' })
   // 올리는 사이에 또 고쳤으면 그 시간은 그대로 둔다
   writeMeta({ ...meta(), syncedAt: at, userId: session.user.id })
   set({ state: meta().editedAt > at ? 'syncing' : 'synced' })
+}
+
+function tooLarge() {
+  if (useSync.getState().state !== 'toolarge')
+    useStore.getState().setNotice('노트가 계정에 저장할 수 있는 크기(3MB)를 넘었어요. 이 브라우저에는 그대로 저장돼요. 안 쓰는 페이지를 지우면 다시 맞춰요.')
+  set({ state: 'toolarge' })
 }
 
 function apply(data: { notebook: Notebook | null; pages: Page[] }, at: number) {

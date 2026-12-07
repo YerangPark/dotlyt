@@ -202,6 +202,19 @@ export function persist(): boolean {
   }
 }
 
+/** 노트 한 권에 넣을 수 있는 페이지 수 (계정 저장 용량을 지키려고) */
+export const MAX_PAGES = 200
+/** 새로 count장을 넣을 수 있는지. 못 넣거나 거의 찼으면 안내를 띄운다 */
+function roomFor(count: number, have: number, notify: (t: string) => void) {
+  if (have + count > MAX_PAGES) {
+    notify(`노트 한 권은 ${MAX_PAGES}쪽까지 쓸 수 있어요. 안 쓰는 페이지를 지우면 다시 넣을 수 있어요.`)
+    return false
+  }
+  const left = MAX_PAGES - have - count
+  if (left <= 20) notify(left ? `${MAX_PAGES}쪽까지 ${left}쪽 남았어요.` : `${MAX_PAGES}쪽을 다 채웠어요.`)
+  return true
+}
+
 function newPage(nb: Notebook): Page {
   const { cols, rows } = SIZES[nb.size]
   const now = Date.now()
@@ -283,6 +296,9 @@ interface State extends Persisted {
   textValign: TextVAlign
   textFont: FontKey
   popup: Popup
+  /** 화면 아래에 잠깐 떴다 사라지는 안내 */
+  notice: string | null
+  setNotice: (text: string | null) => void
 
   createNotebook: (nb: Notebook) => void
   updateNotebook: (nb: Notebook) => void
@@ -530,6 +546,8 @@ export const useStore = create<State>()((set, get) => ({
   textValign: 'middle',
   textFont: ui.defaultFont ?? DEFAULT_FONT,
   popup: null,
+  notice: null,
+  setNotice: (notice) => set({ notice }),
 
   // 펼침면 하나(두 장)로 시작
   createNotebook: (nb) => {
@@ -551,6 +569,7 @@ export const useStore = create<State>()((set, get) => ({
   addPage: () => {
     const s = get()
     if (!s.notebook) return
+    if (!roomFor(s.spread ? 2 : 1, s.pages.length, s.setNotice)) return
     const idx = s.pages.findIndex((p) => p.id === s.currentPageId)
     const pages = [...s.pages]
     if (s.spread) {
@@ -605,6 +624,7 @@ export const useStore = create<State>()((set, get) => ({
     if (mode === 'new') {
       // 펼침면이면 두 장씩 짝이 맞게 넣는다 (템플릿이 한 장이어도 빈 오른쪽 페이지를 같이)
       const count = s.spread ? 2 : t.pages.length
+      if (!roomFor(count, s.pages.length, s.setNotice)) return
       const added = Array.from({ length: count }, (_, i) => {
         const p = newPage(s.notebook!)
         const tp = t.pages[i]

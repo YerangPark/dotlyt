@@ -1,6 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App'
+import { Notice } from './components/Notice'
 import { FONTS } from './fonts'
 import { resetMeasureCache } from './geometry'
 import { persist, useStore } from './store'
@@ -38,5 +39,6 @@ if (import.meta.env.DEV) (window as unknown as { __dotlyt: typeof useStore }).__
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />
+    <Notice />
   </StrictMode>,
 )
