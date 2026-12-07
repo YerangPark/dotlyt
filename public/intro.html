@@ -299,6 +299,8 @@
 
     <script>
       ;(function () {
+        // 소개를 봤으니 다음부터 /는 바로 노트로
+        try { localStorage.setItem('dotlyt:intro', 'seen') } catch (e) {}
         var top = document.getElementById('top')
         var onScroll = function () { top.classList.toggle('scrolled', window.scrollY > 8) }
         window.addEventListener('scroll', onScroll, { passive: true })
